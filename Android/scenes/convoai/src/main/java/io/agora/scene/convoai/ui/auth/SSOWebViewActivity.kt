@@ -33,8 +33,8 @@ class SSOWebViewActivity : BaseActivity<CovActivitySsoBinding>() {
     companion object {
         private const val TAG = "SSOWebViewActivity"
 
-        private val ssoUrl: String get() = "${ServerConfig.toolBoxUrl}/v1/convoai/sso/login"
-        private val signupUrl: String get() = "${ServerConfig.toolBoxUrl}/v1/convoai/sso/signup"
+        private val ssoUrl: String get() = ServerConfig.toolboxRequestUrl("v1/convoai/sso/login")
+        private val signupUrl: String get() = ServerConfig.toolboxRequestUrl("v1/convoai/sso/signup")
 
         private const val ssoCallbackPath = "v1/convoai/sso/callback"
 

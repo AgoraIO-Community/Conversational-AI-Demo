@@ -92,7 +92,7 @@ object CovAgentApiManager {
 
     fun startAgentWithMap(channelName:String,convoaiBody: Map<String,Any?>, completion: (error: ApiException?, channelName: String) -> Unit) {
         CovLogger.i(TAG, "request start api - app version: ${ServerConfig.appVersionName} (${ServerConfig.appVersionCode})")
-        val requestURL = "${ServerConfig.toolBoxUrl}/convoai/$SERVICE_VERSION/start"
+        val requestURL = ServerConfig.toolboxRequestUrl("convoai/$SERVICE_VERSION/start")
         val postBody = JSONObject()
         try {
             postBody.put("app_id", ServerConfig.rtcAppId)
@@ -251,7 +251,7 @@ object CovAgentApiManager {
     }
 
     fun fetchPresets(isDebug: Boolean = false, completion: (error: Exception?, List<CovAgentPreset>) -> Unit) {
-        var requestURL = "${ServerConfig.toolBoxUrl}/convoai/$SERVICE_VERSION/presets/list"
+        var requestURL = ServerConfig.toolboxRequestUrl("convoai/$SERVICE_VERSION/presets/list")
         
         // Add is_debug query parameter if needed
         if (isDebug) {
@@ -303,7 +303,7 @@ object CovAgentApiManager {
     }
 
     fun ping(channelName: String, preset: String) {
-        val requestURL = "${ServerConfig.toolBoxUrl}/convoai/$SERVICE_VERSION/ping"
+        val requestURL = ServerConfig.toolboxRequestUrl("convoai/$SERVICE_VERSION/ping")
         val postBody = JSONObject()
         try {
             postBody.put("app_id", ServerConfig.rtcAppId)
@@ -344,7 +344,7 @@ object CovAgentApiManager {
             }
             return
         }
-        val requestURL = "${ServerConfig.toolBoxUrl}/convoai/$SERVICE_VERSION/stop"
+        val requestURL = ServerConfig.toolboxRequestUrl("convoai/$SERVICE_VERSION/stop")
         val postBody = JSONObject()
         try {
             postBody.put("app_id", ServerConfig.rtcAppId)
@@ -433,7 +433,7 @@ object CovAgentApiManager {
             ?.takeIf { it.isNotBlank() }
             ?: presetName
         val callStartAtMs = data.callStartAtMs?.takeIf { it > 0L }
-        val requestURL = "${ServerConfig.toolBoxUrl}/convoai/$SERVICE_VERSION/agent/metrics/report"
+        val requestURL = ServerConfig.toolboxRequestUrl("convoai/$SERVICE_VERSION/agent/metrics/report")
         val postBody = mapToJsonObjectWithFilter(
             mapOf(
                 "agent_id" to currentAgentId,
@@ -538,7 +538,7 @@ object CovAgentApiManager {
     }
 
     fun fetchCustomsPresets(customPresetIds: String, completion: (error: ApiException?, List<CovAgentPreset>) -> Unit) {
-        val baseUrl = "${ServerConfig.toolBoxUrl}/convoai/$SERVICE_VERSION/customPresets/search"
+        val baseUrl = ServerConfig.toolboxRequestUrl("convoai/$SERVICE_VERSION/customPresets/search")
         val requestURL = "$baseUrl?customPresetIds=$customPresetIds"
 
         val request = buildRequest(requestURL, "GET")
@@ -589,7 +589,7 @@ object CovAgentApiManager {
     fun startSipCallWithMap(channelName:String,convoaiBody: Map<String,Any?>, completion: (error: ApiException?,
                                                                                            channelName: String) -> Unit) {
         agentId = null
-        val requestURL = "${ServerConfig.toolBoxUrl}/convoai/$SERVICE_VERSION/call"
+        val requestURL = ServerConfig.toolboxRequestUrl("convoai/$SERVICE_VERSION/call")
         val postBody = JSONObject()
         try {
             postBody.put("app_id", ServerConfig.rtcAppId)
@@ -672,7 +672,7 @@ object CovAgentApiManager {
             }
             return
         }
-        val requestURL = "${ServerConfig.toolBoxUrl}/convoai/$SERVICE_VERSION/hangup"
+        val requestURL = ServerConfig.toolboxRequestUrl("convoai/$SERVICE_VERSION/hangup")
         val postBody = JSONObject()
         try {
             postBody.put("app_id", ServerConfig.rtcAppId)
@@ -727,7 +727,7 @@ object CovAgentApiManager {
     }
 
     fun callPing(agentId: String, completion: (error: ApiException?, callSipStatus: CallSipStatus?) -> Unit) {
-        val requestURL = "${ServerConfig.toolBoxUrl}/convoai/$SERVICE_VERSION/sip/status"
+        val requestURL = ServerConfig.toolboxRequestUrl("convoai/$SERVICE_VERSION/sip/status")
         val postBody = JSONObject()
         try {
             postBody.put("app_id", ServerConfig.rtcAppId)
@@ -778,7 +778,7 @@ object CovAgentApiManager {
      * @param completion Callback function that returns VersionInfo or ApiException
      */
     fun fetchLatestVersion(completion: (error: ApiException?, versionInfo: VersionInfo?) -> Unit) {
-        val requestURL = "${ServerConfig.toolBoxUrl}/convoai/$SERVICE_VERSION/demo/version/latest"
+        val requestURL = ServerConfig.toolboxRequestUrl("convoai/$SERVICE_VERSION/demo/version/latest")
         // Version check API doesn't need Authorization header
         val request = Request.Builder()
             .url(requestURL)
