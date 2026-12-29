@@ -169,15 +169,13 @@ class LoginViewController: UIViewController {
     
     private func loginAction() {
         let ssoWebVC = SSOWebViewController()
-        let baseUrl = AppContext.shared.baseServerUrl
-        ssoWebVC.urlString = "\(baseUrl)/v1/convoai/sso/login"
+        ssoWebVC.urlString = AppContext.shared.toolboxRequestURL("v1/convoai/sso/login")
         self.navigationController?.pushViewController(ssoWebVC, animated: true)
     }
     
     private func signUpAction() {
         let ssoWebVC = SSOWebViewController()
-        let baseUrl = AppContext.shared.baseServerUrl
-        ssoWebVC.urlString = "\(baseUrl)/v1/convoai/sso/signup"
+        ssoWebVC.urlString = AppContext.shared.toolboxRequestURL("v1/convoai/sso/signup")
         self.navigationController?.pushViewController(ssoWebVC, animated: true)
     }
     
